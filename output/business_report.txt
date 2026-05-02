@@ -1,0 +1,155 @@
+════════════════════════════════════════════════════════════════════════
+  E-COMMERCE SALES ANALYSIS — BUSINESS REPORT 2023
+════════════════════════════════════════════════════════════════════════
+  Period Covered : 2023-01-01 → 2023-12-31
+  Report Generated : via Python automated pipeline
+────────────────────────────────────────────────────────────────────────
+
+════════════════════════════════════════════════════════════════════════
+  1. EXECUTIVE SUMMARY
+════════════════════════════════════════════════════════════════════════
+
+The 2023 e-commerce operation generated $1.64M in total
+revenue across 1,889 orders from 694 unique
+customers. Average order value stood at $866.93.
+
+Revenue followed a upward trend through the year, with H2 outperforming H1 by 1.6%. The strongest month was 2023-08.
+
+Key finding: 'Standing Desk' is the top revenue driver; Electronics leads all
+categories; and Platinum customers account for 33.65% of revenue
+despite being the smallest segment by headcount.
+
+════════════════════════════════════════════════════════════════════════
+  2. DATA QUALITY ASSESSMENT
+════════════════════════════════════════════════════════════════════════
+
+  Raw rows ingested         : 2,100
+  Exact duplicates removed  : 99  (4.7% of raw data)
+  Outliers removed (IQR×3)  : 112
+  Final clean rows          : 1,889  (90.0% of raw data retained)
+
+  Issues handled:
+  ✓ Mixed date formats (4 variants)   → standardised to YYYY-MM-DD
+  ✓ Mixed-case / whitespace products  → normalised to canonical names
+  ✓ Category typos / inconsistencies  → mapped to standard labels
+  ✓ Missing unit_price                → imputed from product median
+  ✓ Missing revenue                   → recomputed qty × unit_price or median
+  ✓ Missing customer_id               → sentinel 'CUST-UNKNOWN' applied
+  ✓ Revenue outliers (×100 entries)   → removed via IQR fence
+
+════════════════════════════════════════════════════════════════════════
+  3. REVENUE PERFORMANCE
+════════════════════════════════════════════════════════════════════════
+
+  Total Revenue        : $1.64M
+  Total Units Sold     : 10,269
+  Avg Order Value      : $866.93
+  Avg Rev / Customer   : $2.3K
+
+  Monthly breakdown:
+  ├── Peak month   : 2023-08  ($163.3K)
+  ├── Worst month  : 2023-02  ($110.4K)
+  └── Avg MoM growth: -0.3%
+
+  Chart: output/figures/1_revenue_trend.png
+
+════════════════════════════════════════════════════════════════════════
+  4. PRODUCT ANALYSIS — TOP 5 BY REVENUE
+════════════════════════════════════════════════════════════════════════
+
+  #9 Standing Desk                Revenue: $378.8K  (23.1% share)  Units: 710
+  #7 Office Chair                 Revenue: $364.2K  (22.2% share)  Units: 974
+  #5 Monitor 27in                 Revenue: $305.0K  (18.6% share)  Units: 862
+  #4 Laptop Pro                   Revenue: $216.5K  (13.2% share)  Units: 210
+  #3 Headset Pro                  Revenue: $117.9K  (7.2% share)  Units: 911
+
+  Chart: output/figures/2_top_products.png
+
+  Category Performance:
+  ├── Electronics    $810.3K  (49.5%)  881 orders  6 products
+  ├── Furniture      $795.9K  (48.6%)  521 orders  3 products
+  ├── Stationery     $31.4K  (1.9%)  487 orders  3 products
+
+  Chart: output/figures/3_category_donut.png
+
+════════════════════════════════════════════════════════════════════════
+  5. CUSTOMER INSIGHTS
+════════════════════════════════════════════════════════════════════════
+
+  Repeat vs New Customers:
+  ├── Repeat buyers generate $2.8K avg revenue vs $849.42 for new
+  └── Repeat buyers are 233% more valuable per customer on average
+
+  Customer Segments (spend-based):
+  ├── Platinum      70 customers  Avg spend: $7.6K  Revenue share: 33.6%
+  ├── Gold         277 customers  Avg spend: $3.1K  Revenue share: 54.8%
+  ├── Silver       208 customers  Avg spend: $795.12  Revenue share: 10.4%
+  ├── Bronze       139 customers  Avg spend: $127.09  Revenue share: 1.1%
+
+  Chart: output/figures/4_customer_segments.png
+  Chart: output/figures/5_new_vs_repeat.png
+
+════════════════════════════════════════════════════════════════════════
+  6. REGIONAL & PAYMENT ANALYSIS
+════════════════════════════════════════════════════════════════════════
+
+  Revenue by Region:
+  ├── South    $361.5K  (27.8%)
+  ├── North    $323.4K  (24.9%)
+  ├── West     $310.6K  (23.9%)
+  ├── East     $303.2K  (23.3%)
+
+  Chart: output/figures/6_regional_revenue.png
+
+  Revenue by Payment Method:
+  ├── Credit Card        $442.6K  (27.0%)
+  ├── PayPal             $409.7K  (25.0%)
+  ├── Unknown            $405.9K  (24.8%)
+  ├── Bank Transfer      $379.5K  (23.2%)
+
+  Chart: output/figures/7_payment_methods.png
+
+════════════════════════════════════════════════════════════════════════
+  7. STRATEGIC RECOMMENDATIONS
+════════════════════════════════════════════════════════════════════════
+
+  Based on the 2023 data analysis, the following actions are recommended:
+
+  1. DOUBLE DOWN ON ELECTRONICS
+     Electronics drives the majority of revenue. Expand the product line,
+     prioritise stock depth on top SKUs (Laptop Pro, Monitor 27in), and
+     consider bundle promotions with accessories.
+
+  2. INVEST IN REPEAT CUSTOMER RETENTION
+     Repeat buyers are significantly more valuable. Introduce a loyalty
+     programme or subscription model to increase purchase frequency.
+     Target Silver/Bronze customers for upsell campaigns.
+
+  3. MAXIMISE PEAK MONTH OPPORTUNITY
+     Revenue spikes sharply in 2023-08. Plan inventory, marketing
+     spend, and staffing well in advance to capture full demand.
+
+  4. ADDRESS OFF-PEAK SLUMPS
+     2023-02 is the weakest month. Consider flash
+     promotions, email win-back campaigns, or seasonal product launches
+     to smooth revenue troughs.
+
+  5. LEVERAGE PLATINUM CUSTOMER SEGMENT
+     Platinum customers (33.65% of revenue, small headcount) are the
+     highest-value cohort. Offer VIP service tiers, early access to new
+     products, and dedicated account support to protect this revenue base.
+
+  6. OPTIMISE REGIONAL STRATEGY
+     The leading region outperforms others — investigate whether this is
+     driven by demographics, logistics, or marketing spend. Replicate
+     winning strategies in underperforming regions.
+
+  7. DATA QUALITY PROGRAMME
+     ~5% of records had missing or garbled values, and 5% were duplicates.
+     Implement input validation at the point-of-sale and order management
+     system to reduce data cleaning overhead in future cycles.
+
+────────────────────────────────────────────────────────────────────────
+  END OF REPORT
+  Charts generated in: output/figures/
+════════════════════════════════════════════════════════════════════════
